@@ -1,428 +1,121 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Najaf Ali — Video Editor &amp; AI Video Producer</title>
-<meta name="description" content="Video editor and content creator. Social media video, real-estate films, AI video, motion animation, UGC ads and documentaries. 5+ years, 100+ clients.">
-<meta property="og:title" content="Najaf Ali — Video Editor &amp; AI Video Producer">
-<meta property="og:description" content="Social video, real-estate films, AI video, motion animation and UGC ads. 5+ years, 100+ clients.">
-<meta property="og:image" content="assets/najaf-portrait.jpg">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>CleanTheCut | Video editing studio</title>
+<link rel="canonical" href="https://cleanthecut.com/">
+<meta property="og:title" content="CleanTheCut | Video editing studio">
+<meta property="og:description" content="Send us the raw footage and get back videos that are ready to post.">
+<meta property="og:image" content="https://cleanthecut.com/assets/og.jpg">
+<meta property="og:url" content="https://cleanthecut.com/">
 <meta property="og:type" content="website">
-<meta name="theme-color" content="#f5f4ef" media="(prefers-color-scheme: light)">
-<meta name="theme-color" content="#0b0d0c" media="(prefers-color-scheme: dark)">
-<link rel="icon" href="assets/favicon.svg">
-<link rel="preconnect" href="https://fonts.googleapis.com">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="description" content="CleanTheCut is a video editing studio for podcasts, brands and creators. Send the raw footage, get back videos that are ready to post.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath transform='translate(1.3 -5.8)' d='M55.875 8.412A42 42 0 0 0 37.875 90.212Z' fill='%230a0d14'/%3E%3Cpath transform='translate(-1.3 5.8)' d='M62.125 9.788A42 42 0 0 1 44.125 91.588Z' fill='%2312309e'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
+<link rel="stylesheet" href="styles.css?v=2">
 <script>
-  /* light / dark — remembered per visitor, otherwise follows their device */
-  (function () {
-    var t = null;
-    try { t = localStorage.getItem("theme"); } catch (e) {}
-    if (t !== "light" && t !== "dark") t = window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light";
-    document.documentElement.setAttribute("data-theme", t);
-  })();
+// Visitors whose device asks for less motion get a still page, and a button to turn motion on.
+{ let saved = null; try { saved = localStorage.getItem('ctc-motion'); } catch {}
+  const asks = matchMedia('(prefers-reduced-motion: reduce)').matches, bus = new EventTarget();
+  window.calm = { asks, matches: asks && saved !== 'on', on: f => bus.addEventListener('change', f), set(v) { this.matches = v; document.documentElement.classList.toggle('calm', v); try { localStorage.setItem('ctc-motion', v ? 'off' : 'on'); } catch {} bus.dispatchEvent(new Event('change')); } };
+  document.documentElement.classList.toggle('calm', window.calm.matches); }
 </script>
-<link rel="stylesheet" href="styles.css">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="mark" viewBox="0 0 100 100" overflow="visible"><path class="ml" transform="translate(1.3 -5.8)" d="M55.875 8.412A42 42 0 0 0 37.875 90.212Z" fill="var(--a,#0a0d14)"/><path class="mr" transform="translate(-1.3 5.8)" d="M62.125 9.788A42 42 0 0 1 44.125 91.588Z" fill="var(--b,#12309e)"/></symbol></svg>
 
-<!-- nature: sunlight through leaves, mist, falling leaves / fireflies -->
-<div class="nature" aria-hidden="true">
-  <span class="sunlight"></span>
-  <span class="rays"></span>
-  <span class="komorebi"></span>
-  <div class="mist"><span></span><span></span></div>
-</div>
-<canvas id="natureCanvas" aria-hidden="true"></canvas>
-<div class="grain" aria-hidden="true"></div>
-
-<div class="progress" id="progress" aria-hidden="true"></div>
-<a class="skip" href="#main">Skip to content</a>
-
-<header class="nav" id="nav">
-  <a class="mark" href="#top">Najaf Ali<span class="dot">.</span></a>
-  <nav class="nav-links" aria-label="Primary">
-    <a href="#journey" data-open="work">Work</a>
-    <a href="#spaces">3D Rooms</a>
-    <a href="#journey" data-open="experience">Experience</a>
-    <a href="#journey" data-open="services">Services</a>
-    <a href="#journey" data-open="packages">Packages</a>
-    <a href="#about">About</a>
-  </nav>
-  <button class="theme-btn" id="themeBtn" type="button" aria-label="Switch light or dark mode">
-    <svg class="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M4.6 4.6l1.6 1.6M17.8 17.8l1.6 1.6M2.5 12h2.2M19.3 12h2.2M4.6 19.4l1.6-1.6M17.8 6.2l1.6-1.6"/></svg>
-    <svg class="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.2 14.6A8.4 8.4 0 0 1 9.4 3.8a8.4 8.4 0 1 0 10.8 10.8z"/></svg>
-  </button>
-  <button class="btn btn-solid nav-cta" type="button" data-cta>Start a project</button>
-  <button class="menu-btn" id="menuBtn" type="button" aria-label="Open menu" aria-expanded="false"><span></span><span></span></button>
+<header class="nav glass">
+  <a class="logo" href="#top"><svg width="28" height="28" aria-hidden="true"><use href="#mark"/></svg><span>CleanTheCut</span></a>
+  <nav aria-label="Main"><a href="#work">Work</a><a href="#packages">Packages</a><a href="#proof">Proof</a><a href="#ask">Ask us</a></nav>
+  <a class="btn black" href="#start">Start a project</a>
 </header>
 
-<div class="sheet" id="sheet" hidden>
-  <div class="modal-bg" data-sheet-close></div>
-  <nav class="sheet-panel glass" aria-label="Mobile">
-    <button class="modal-close glass" type="button" data-sheet-close aria-label="Close menu">×</button>
-    <a href="#journey" data-open="work">My work</a>
-    <a href="#spaces">3D Rooms</a>
-    <a href="#journey" data-open="experience">Experience</a>
-    <a href="#journey" data-open="process">How I work</a>
-    <a href="#journey" data-open="services">Services</a>
-    <a href="#journey" data-open="packages">Packages</a>
-    <a href="#about">About</a>
-    <button class="btn btn-solid sheet-cta" type="button" data-cta>Start a project</button>
-  </nav>
-</div>
+<main>
+<section class="hero" id="top">
+  <div class="stage" id="stage" role="img" aria-label="A glass disc sliced in two, floating over a moving wall of video edits">
+    <svg class="stage-fallback" viewBox="-10 -10 120 120" aria-hidden="true"><use href="#mark" width="100" height="100"/></svg>
+  </div>
+  <div class="veil" aria-hidden="true"></div>
+  <div class="wrap hero-text">
+    <h1><span class="line"><span>Edits people</span></span><span class="line"><span>watch to the end</span></span></h1>
+    <p>CleanTheCut is a video editing studio for podcasts, brands and creators. Send us the raw footage and get back videos that are ready to post.</p>
+    <div class="row"><a class="btn blue" href="#start">Start a project</a><a class="btn glass" href="#work">See our work</a></div>
+  </div>
+  <div class="wrap stats-wrap"><dl class="stats glass">
+    <div><dt>clients worked with</dt><dd><b data-count="100">100</b>+</dd></div>
+    <div><dt>of editing behind the team</dt><dd><b data-count="5">5</b> years</dd></div>
+    <div><dt>edits you can watch right now</dt><dd><b data-count="41" id="total">41</b></dd></div>
+  </dl></div>
+</section>
 
-<main id="main">
+<section class="wrap cut" id="cut">
+  <div class="head"><h2>Watch a cut happen</h2><p>Every um, pause and false start gives people a reason to scroll. This is what we do to a raw take.</p></div>
+  <div class="editor glass" id="editor">
+    <p class="script" id="script"></p>
+    <div class="track" id="track" aria-hidden="true"><i class="head-line" id="headline"></i></div>
+    <div class="bar"><div class="time"><span id="state">Raw take</span><b id="clock">0:00.0</b></div><button class="btn blue" id="cutBtn" type="button">Make the cut</button></div>
+  </div>
+  <p class="note">Example take, written for this demo.</p>
+</section>
 
-  <!-- HERO -->
-  <section class="hero" id="top">
-    <div class="hero-inner" id="heroZoom">
-      <figure class="eclipse" id="eclipse">
-        <span class="portrait">
-          <img src="assets/najaf-portrait.jpg" alt="Portrait of Najaf Ali" width="900" height="1124">
-          <span class="warm-light" aria-hidden="true"></span>
-          <span class="leaf-shadow" aria-hidden="true"></span>
-        </span>
-        <span class="portrait-tag glass"><svg class="leaf-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M5 19c0-8 5-13 15-14-1 10-6 15-14 15"/><path d="M5 19l7-7"/></svg>Islamabad · working worldwide</span>
-      </figure>
-      <div class="hero-copy">
-        <p class="status"><span class="status-dot" aria-hidden="true"></span> Available for new projects</p>
-        <p class="hero-role reveal">Video editor · AI video producer · Content creator</p>
-        <h1 class="hero-title"><span class="w">Cut</span> <span class="w">so</span> <span class="w">people</span><br><span class="w">actually</span> <span class="w serif">finish</span><br><span class="w">watching.</span></h1>
-        <p class="lede reveal d2">Five years of cutting social video, property films, AI production, motion animation and UGC — plus the parts most editors hand back: the thumbnail, the captions, the vertical cut, and the shot that never got filmed.</p>
-        <div class="hero-actions reveal d3">
-          <a class="btn btn-solid" href="#journey" data-open="work">See the work</a>
-          <a class="btn btn-glass" href="#contact">Get in touch</a>
-        </div>
-      </div>
-    </div>
+<section class="work" id="work">
+  <div class="wrap head"><h2>Watch the work first</h2><p id="blurb"></p></div>
+  <div class="wrap"><div class="tabs" id="tabs" role="group" aria-label="Type of video"></div></div>
+  <div class="rail" id="rail" tabindex="0" aria-label="Videos"></div>
+  <div class="wrap arrows"><button type="button" id="prev" class="round glass" aria-label="Previous videos"><svg viewBox="0 0 20 20" width="20"><path d="M12.5 4 6.5 10l6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button><button type="button" id="next" class="round glass" aria-label="Next videos"><svg viewBox="0 0 20 20" width="20"><path d="m7.5 4 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div>
+</section>
 
-    <!-- INTRO VIDEO — link and title live in videos.js (INTRO) -->
-    <div class="intro reveal" id="intro" hidden>
-      <div class="intro-head">
-        <span class="intro-label" id="introLabel">Start here</span>
-        <h2 class="intro-title" id="introTitle"></h2>
-      </div>
-      <div class="intro-frame">
-        <span class="intro-glow" aria-hidden="true"></span>
-        <button type="button" class="intro-player" id="introPlayer" aria-label="Play the intro video">
-          <img id="introThumb" alt="" decoding="async">
-          <span class="intro-shade" aria-hidden="true"></span>
-          <span class="intro-play" aria-hidden="true"><span class="intro-ring"></span><svg viewBox="0 0 24 24"><path d="M8 5.5v13l11-6.5z" fill="currentColor"/></svg></span>
-          <span class="intro-cta">Watch the intro</span>
-        </button>
-      </div>
-    </div>
+<div class="ticker" aria-hidden="true"><div id="ticker"></div></div>
 
-    <dl class="stats glass reveal d4">
-      <div><dt data-count="100" data-suffix="+">100+</dt><dd>Clients served</dd></div>
-      <div><dt data-count="5" data-suffix="+">5+</dt><dd>Years editing</dd></div>
-      <div><dt data-count="8" data-suffix="">8</dt><dd>Content verticals</dd></div>
-      <div><dt data-count="4" data-suffix="">4</dt><dd>Studios &amp; agencies</dd></div>
-    </dl>
+<section class="wrap process" id="process">
+  <div class="head"><h2>From raw to ready in five steps</h2></div>
+  <ol id="steps">
+    <li><h3>Brief</h3><p>You send the footage, a reference you like and where it will be posted.</p></li>
+    <li><h3>Selects</h3><p>We pick the strongest moments and agree the hook with you.</p></li>
+    <li><h3>Rough cut</h3><p>You see the story and the pacing before any styling goes on.</p></li>
+    <li><h3>Polish</h3><p>Captions, sound, colour and motion graphics.</p></li>
+    <li><h3>Deliver</h3><p>16:9, 9:16, 1:1 or 4:5, up to 4K, by Drive, Dropbox or Frame.io.</p></li>
+  </ol>
+</section>
 
-    <p class="strip-note" id="stripNote"></p>
-    <div class="strip" id="strip" aria-label="Recent work">
-      <div class="strip-row"><div class="strip-track" id="stripTall"></div></div>
-      <div class="strip-row"><div class="strip-track rev" id="stripWide"></div></div>
-    </div>
+<section class="packages" id="packages"><div class="wrap">
+  <div class="head"><h2>Pick a monthly plan</h2><p>Every plan comes with captions, sound clean-up and structured revisions.</p></div>
+  <div class="plans" id="plans"></div>
+</div></section>
 
-    <a class="scroll-cue" href="#journey" data-open="work" aria-label="Go to the work">
-      <span class="cue-rail"><span class="cue-dot"></span></span>
-      <span class="cue-text">Follow the line</span>
-    </a>
-  </section>
+<!-- When written client reviews arrive, add them here as <figure class="glass"><blockquote>...</blockquote><figcaption>Name, company</figcaption></figure> -->
+<section class="wrap reviews" id="proof">
+  <div class="head"><h2>Proof you can check</h2><p>These numbers come from our editor Najaf Ali's public Upwork profile, seen on 30 December 2026.</p></div>
+  <div class="quotes">
+    <figure class="glass"><div class="fact"><b data-p="100">100</b>%</div><figcaption>Job Success on Upwork, with a verified identity</figcaption></figure>
+    <figure class="glass"><div class="fact">4.5<small> out of 5</small></div><figcaption>Average rating from 2 rated Upwork jobs</figcaption></figure>
+    <figure class="glass"><div class="names">Vuokatti Cup, Seawolves Rugby, Absolute Cosmetics, Keytomic, Point Realty, Prop Firm Expo London</div><figcaption>Some of the names in our reel</figcaption></figure>
+  </div>
+  <p class="note"><a href="https://www.upwork.com/freelancers/~01866dc22a7f97286e" target="_blank" rel="noopener">See the Upwork profile</a></p>
+</section>
 
-  <!-- THE LINE -->
-  <!-- 3D & 360° SPACES — interactive interior viewer -->
-  <section class="band spaces" id="spaces">
-    <div class="wrap">
-      <header class="band-head reveal">
-        <p class="spaces-kicker">3D &amp; 360° spaces</p>
-        <h2>Walk through it<span class="dot">.</span></h2>
-        <p>Interior concepts you can explore yourself — drag to look around, scroll to zoom.</p>
-      </header>
+<section class="wrap ask" id="ask">
+  <div><h2>Ask now, get an answer now</h2><p>Our assistant knows the prices, the process and the turnaround. If it cannot help, it passes you to a person on WhatsApp.</p></div>
+  <div class="chat glass"><div class="log" id="log" aria-live="polite"></div><div class="asks" id="asks"></div><form class="type" id="typeForm"><label class="hide" for="typed">Your question</label><input id="typed" type="text" maxlength="500" autocomplete="off" placeholder="Type your question"><button class="round" type="submit" aria-label="Send"><svg viewBox="0 0 20 20" width="20" aria-hidden="true"><path d="M10 16V4m0 0L5 9m5-5 5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></form><p class="small" id="aiNote" hidden>Answers come from an AI assistant. For anything important, check with us on WhatsApp.</p></div>
+</section>
 
-      <article class="space-card reveal d1">
-        <div class="space-stage" id="spaceStage">
-          <button type="button" class="space-poster" id="spacePlay" aria-label="Open the 360° room tour">
-            <img src="assets/room360-poster.jpg" alt="Ground floor living room — 3D interior render" width="1600" height="900" loading="lazy" decoding="async">
-            <span class="space-shade" aria-hidden="true"></span>
-            <span class="space-badge" aria-hidden="true">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="12" rx="9.5" ry="4.2"/><path d="M12 2.5c2.6 2.4 4 5.8 4 9.5s-1.4 7.1-4 9.5c-2.6-2.4-4-5.8-4-9.5s1.4-7.1 4-9.5z"/></svg>
-              360°
-            </span>
-            <span class="space-start" aria-hidden="true">
-              <span class="space-orbit"></span>
-              <span class="space-start-text">Enter the room</span>
-            </span>
-          </button>
-        </div>
-        <div class="space-info">
-          <div>
-            <h3>Ground Floor Living</h3>
-            <p>360° interior concept · modern organic</p>
-          </div>
-          <ul class="space-tags" aria-label="Details">
-            <li>3D interior</li><li>360° panorama</li><li>Drag · zoom · fullscreen</li>
-          </ul>
-          <a class="btn btn-glass space-open" href="https://njx545.github.io/ground-floor-interior-360/" target="_blank" rel="noopener">Open full screen ↗</a>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <section class="band" id="journey">
-    <div class="wrap">
-      <div class="band-head reveal">
-        <h2>Follow the line</h2>
-        <p>Tap any point to open it. Tap it again to close.</p>
-      </div>
-
-      <div class="tree-stage">
-      <div class="tree" id="tree">
-        <svg class="tree-svg" id="treeSvg" aria-hidden="true"></svg>
-        <div class="nodes">
-
-          <section class="node" data-node="work" data-side="right">
-            <div class="node-inner">
-              <button class="node-btn glass" type="button" aria-expanded="false">
-                <span class="node-dot"></span>
-                <span class="node-text"><span class="node-label">My work</span><span class="node-hint">Pick a category to watch</span></span>
-                <span class="node-sign" aria-hidden="true"></span>
-              </button>
-            </div>
-            <div class="branch" data-branch>
-                <ul class="leaves" id="workLeaves"><!-- built from videos.js --></ul>
-            </div>
-          </section>
-
-          <section class="node" data-node="experience" data-side="left">
-            <div class="node-inner">
-              <button class="node-btn glass" type="button" aria-expanded="false">
-                <span class="node-dot"></span>
-                <span class="node-text"><span class="node-label">My experience</span><span class="node-hint">Studios, agencies and 100+ clients</span></span>
-                <span class="node-sign" aria-hidden="true"></span>
-              </button>
-            </div>
-            <div class="branch" data-branch>
-                <ul class="leaves">
-                  <li class="leaf"><span class="leaf-dot"></span><div><strong>SixDees</strong><span>Video editor — long and short-form across client campaigns, delivered platform-ready.</span></div></li>
-                  <li class="leaf"><span class="leaf-dot"></span><div><strong>9T9 Solutions</strong><span>Video editor — branded and marketing video end to end, brief to finished cut.</span></div></li>
-                  <li class="leaf"><span class="leaf-dot"></span><div><strong>CCC Site Development</strong><span>Video editor — company and project post-production, cut to narrative and spec.</span></div></li>
-                  <li class="leaf"><span class="leaf-dot"></span><div><strong>Ideagist</strong><span>Senior graphic designer — brand identity, social media and marketing design; promoted from graphic designer.</span></div></li>
-                  <li class="leaf"><span class="leaf-dot"></span><div><strong>Freelance — Upwork &amp; direct</strong><span>100+ clients. Full pipeline alone: ingest, edit, motion, grade, sound, captions, delivery.</span></div></li>
-                </ul>
-            </div>
-          </section>
-
-          <section class="node" data-node="process" data-side="right">
-            <div class="node-inner">
-              <button class="node-btn glass" type="button" aria-expanded="false">
-                <span class="node-dot"></span>
-                <span class="node-text"><span class="node-label">How I work</span><span class="node-hint">Five stages, agreed up front</span></span>
-                <span class="node-sign" aria-hidden="true"></span>
-              </button>
-            </div>
-            <div class="branch" data-branch>
-                <ul class="leaves">
-                  <li class="leaf"><span class="leaf-dot"></span><div><strong>01 · Brief</strong><span>Goal, audience, platform, references and deadline settled first.</span></div></li>
-                  <li class="leaf"><span class="leaf-dot"></span><div><strong>02 · Selects</strong><span>Footage organised, best takes pulled, structure mapped to the script.</span></div></li>
-                  <li class="leaf"><span class="leaf-dot"></span><div><strong>03 · Rough cut</strong><span>Story and pacing locked. You approve the shape before any polish.</span></div></li>
-                  <li class="leaf"><span class="leaf-dot"></span><div><strong>04 · Polish</strong><span>Motion graphics, grade, sound design, captions, thumbnails and titles.</span></div></li>
-                  <li class="leaf"><span class="leaf-dot"></span><div><strong>05 · Deliver</strong><span>Every aspect ratio you need, plus revisions until it's right.</span></div></li>
-                </ul>
-            </div>
-          </section>
-
-          <section class="node" data-node="services" data-side="left">
-            <div class="node-inner">
-              <button class="node-btn glass" type="button" aria-expanded="false">
-                <span class="node-dot"></span>
-                <span class="node-text"><span class="node-label">Services</span><span class="node-hint">Everything I take on</span></span>
-                <span class="node-sign" aria-hidden="true"></span>
-              </button>
-            </div>
-            <div class="branch" data-branch>
-                <ul class="leaves">
-                  <li class="leaf"><span class="leaf-dot"></span><div><strong>YouTube channel editing</strong><span>Long-form cuts built for watch time.</span></div></li>
-                  <li class="leaf"><span class="leaf-dot"></span><div><strong>Documentary editing</strong><span>Interview assembly, archive, narrative structure.</span></div></li>
-                  <li class="leaf"><span class="leaf-dot"></span><div><strong>Real-estate video</strong><span>Property tours, listing films, agent branding.</span></div></li>
-                  <li class="leaf"><span class="leaf-dot"></span><div><strong>Ads &amp; commercials</strong><span>Hooks, product cutdowns, campaign variants.</span></div></li>
-                  <li class="leaf"><span class="leaf-dot"></span><div><strong>UGC ad production</strong><span>Creator-style ads and testimonial edits.</span></div></li>
-                  <li class="leaf"><span class="leaf-dot"></span><div><strong>Shorts, Reels &amp; TikTok</strong><span>Vertical cuts with captions and pacing.</span></div></li>
-                  <li class="leaf"><span class="leaf-dot"></span><div><strong>AI video production</strong><span>Generated scenes, b-roll and full concepts.</span></div></li>
-                  <li class="leaf"><span class="leaf-dot"></span><div><strong>Graphic design</strong><span>Thumbnails, titles, key art, brand assets.</span></div></li>
-                  <li class="leaf"><span class="leaf-dot"></span><div><strong>Motion &amp; look</strong><span>Motion graphics, colour grading, titles and lower thirds.</span></div></li>
-                  <li class="leaf"><span class="leaf-dot"></span><div><strong>Audio &amp; delivery</strong><span>Sound design, mixing, captions, multi-aspect delivery.</span></div></li>
-                </ul>
-            </div>
-          </section>
-
-          <section class="node" data-node="tools" data-side="right">
-            <div class="node-inner">
-              <button class="node-btn glass" type="button" aria-expanded="false">
-                <span class="node-dot"></span>
-                <span class="node-text"><span class="node-label">Tools &amp; AI</span><span class="node-hint">What the work is built in</span></span>
-                <span class="node-sign" aria-hidden="true"></span>
-              </button>
-            </div>
-            <div class="branch" data-branch>
-                <ul class="leaves">
-                  <li class="leaf"><span class="leaf-dot"></span><div><strong>Editing suite</strong><span>Premiere Pro · After Effects · Blender · CapCut · Audition · Photoshop · Illustrator</span></div></li>
-                  <li class="leaf"><span class="leaf-dot"></span><div><strong>Higgsfield</strong><span>Cinematic generation and camera-controlled shots for ads and b-roll.</span></div></li>
-                  <li class="leaf"><span class="leaf-dot"></span><div><strong>Kling AI</strong><span>Motion-heavy short-form clips and character work.</span></div></li>
-                  <li class="leaf"><span class="leaf-dot"></span><div><strong>Seedance</strong><span>Multi-shot sequences with consistent characters and native audio.</span></div></li>
-                  <li class="leaf"><span class="leaf-dot"></span><div><strong>Gemini</strong><span>Reference-driven generation to match existing footage.</span></div></li>
-                  <li class="leaf"><span class="leaf-dot"></span><div><strong>ChatGPT · Claude</strong><span>Hooks, scripts, shot lists, prompts and caption passes.</span></div></li>
-                </ul>
-            </div>
-          </section>
-
-          <section class="node" data-node="delivery" data-side="left">
-            <div class="node-inner">
-              <button class="node-btn glass" type="button" aria-expanded="false">
-                <span class="node-dot"></span>
-                <span class="node-text"><span class="node-label">What you get</span><span class="node-hint">Formats, handover, revisions</span></span>
-                <span class="node-sign" aria-hidden="true"></span>
-              </button>
-            </div>
-            <div class="branch" data-branch>
-                <ul class="leaves">
-                  <li class="leaf"><span class="leaf-dot"></span><div><strong>Aspect ratios</strong><span>16:9, 9:16, 1:1 and 4:5 from a single edit.</span></div></li>
-                  <li class="leaf"><span class="leaf-dot"></span><div><strong>Captions</strong><span>Burned-in or .SRT, styled to your brand.</span></div></li>
-                  <li class="leaf"><span class="leaf-dot"></span><div><strong>Resolution</strong><span>Up to 4K, exported per platform.</span></div></li>
-                  <li class="leaf"><span class="leaf-dot"></span><div><strong>Handover</strong><span>Drive, Dropbox or Frame.io — your choice.</span></div></li>
-                  <li class="leaf"><span class="leaf-dot"></span><div><strong>Revisions</strong><span>Structured rounds, no surprise scope.</span></div></li>
-                </ul>
-            </div>
-          </section>
-
-          <section class="node" data-node="packages" data-side="right">
-            <div class="node-inner">
-              <button class="node-btn glass" type="button" aria-expanded="false">
-                <span class="node-dot"></span>
-                <span class="node-text"><span class="node-label">Packages &amp; hiring</span><span class="node-hint">How to book the work</span></span>
-                <span class="node-sign" aria-hidden="true"></span>
-              </button>
-            </div>
-            <div class="branch" data-branch>
-                <ul class="leaves">
-                  <li><a class="leaf leaf-link" href="https://www.upwork.com/freelancers/~01866dc22a7f97286e" target="_blank" rel="noopener"><span class="leaf-dot"></span><strong>Fixed packages on Upwork</strong><span>Ready-made packages with clear scope, plus verified client reviews.</span><span class="count">View on Upwork ↗</span></a></li>
-                  <li class="leaf"><span class="leaf-dot"></span><div><strong>Project-based</strong><span>One film, one campaign or one batch of cuts — quoted before we start.</span></div></li>
-                  <li class="leaf"><span class="leaf-dot"></span><div><strong>Monthly retainer</strong><span>A set number of videos every month for creators and brands.</span></div></li>
-                  <li class="leaf"><span class="leaf-dot"></span><div><strong>Full-time or part-time</strong><span>Embedded with your team, remote, overlapping US &amp; EU hours.</span></div></li>
-                  <li class="leaf"><span class="leaf-dot"></span><div><strong>Revisions &amp; handover</strong><span>Structured rounds, no surprise scope. Project files on request.</span></div></li>
-                </ul>
-            </div>
-          </section>
-
-        </div>
-      </div>
-      </div>
-
-      <!-- videos open here, one category at a time -->
-      <div class="reel" id="catView" hidden>
-        <div class="reel-head">
-          <button class="back glass" id="backBtn" type="button"><span class="arrow" aria-hidden="true"></span> Close videos</button>
-          <div>
-            <h3 id="reelTitle"></h3>
-            <p id="reelBlurb"></p>
-          </div>
-        </div>
-        <div class="videos" id="videoGrid"></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- ABOUT -->
-  <section class="band alt" id="about">
-    <div class="wrap about">
-      <figure class="about-photo reveal" id="aboutPhoto">
-        <span class="frame-glow" aria-hidden="true"></span>
-        <span class="photo-wrap">
-          <img src="assets/najaf-gallery.jpg" alt="Najaf Ali standing in a gallery" width="900" height="1350" loading="lazy">
-          <span class="photo-sheen" aria-hidden="true"></span>
-          <span class="photo-grid" aria-hidden="true"></span>
-        </span>
-        <span class="chip chip-1 glass"><strong>100+</strong> clients</span>
-        <span class="chip chip-2 glass"><strong>5+</strong> years</span>
-        <span class="chip chip-3 glass"><strong>4K</strong> delivery</span>
-      </figure>
-      <div class="about-copy">
-        <h2 class="reveal">About</h2>
-        <p class="big reveal d1">I take raw footage, a script, a voiceover or just an idea, and turn it into something built to hold attention and say one thing clearly.</p>
-        <p class="reveal d2">Five years and more than a hundred clients — creators, founders, agencies, real-estate brands, documentary and NGO teams. I own the full post-production workflow, produce AI-generated video when a shoot isn't the answer or the budget, and handle the design around it.</p>
-        <div class="facts glass reveal d3">
-          <div><span>Education</span><p>BS Mass Communication (in progress) · ICS, Intermediate in Computer Science</p></div>
-          <div><span>Languages</span><p>English and Urdu · Overlap with US &amp; EU hours</p></div>
-          <div><span>Working with you</span><p>Full-time, part-time, project-based or monthly retainer · Remote worldwide</p></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section class="band contact" id="contact">
-    <div class="wrap">
-      <h2 class="reveal">Send the raw material and the goal.</h2>
-      <p class="big reveal d1">I'll handle everything between that and the finished file.</p>
-      <div class="contact-grid">
-        <a class="glass reveal" href="mailto:najaf9159@gmail.com"><span>Email</span><strong>najaf9159@gmail.com</strong></a>
-        <a class="glass reveal d1" href="tel:+923186064612"><span>Phone &amp; WhatsApp</span><strong>+92 318 6064612</strong></a>
-        <a class="glass reveal d2" href="https://www.upwork.com/freelancers/~01866dc22a7f97286e" target="_blank" rel="noopener"><span>Portfolio &amp; reviews</span><strong>Upwork profile</strong></a>
-        <a class="glass reveal d3" href="assets/Najaf-Ali-CV.pdf" download><span>Full CV</span><strong>Download PDF</strong></a>
-      </div>
-    </div>
-  </section>
+<section class="start" id="start"><div class="wrap">
+  <svg class="bigmark" id="bigmark" viewBox="-12 -14 124 128" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#fff" stop-opacity=".9"/><stop offset=".5" stop-color="#9db8ff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity=".5"/></linearGradient><linearGradient id="g2" x1=".2" y1="0" x2=".7" y2="1"><stop stop-color="#7f9dff" stop-opacity=".9"/><stop offset=".55" stop-color="#3f66e0" stop-opacity=".35"/><stop offset="1" stop-color="#c3d5f8" stop-opacity=".8"/></linearGradient></defs><g id="bl"><path d="M55.875 8.412A42 42 0 0 0 37.875 90.212Z" fill="url(#g1)" stroke="#fff" stroke-width=".7"/></g><g id="br"><path d="M62.125 9.788A42 42 0 0 1 44.125 91.588Z" fill="url(#g2)" stroke="#fff" stroke-width=".7"/></g></svg>
+  <h2>Send us one video and see the difference</h2>
+  <div class="row"><a class="btn white" href="mailto:najaf9159@gmail.com">najaf9159@gmail.com</a><a class="btn ghost" href="https://wa.me/923186064612" target="_blank" rel="noopener">WhatsApp +92 318 6064612</a></div>
+  <footer><span>CleanTheCut, working worldwide</span><a href="https://www.upwork.com/freelancers/~01866dc22a7f97286e" target="_blank" rel="noopener">Upwork profile</a></footer>
+</div></section>
 </main>
 
-<div class="quickbar">
-  <a class="qb-btn" href="https://wa.me/923186064612" target="_blank" rel="noopener">WhatsApp</a>
-  <a class="qb-btn qb-solid" href="mailto:najaf9159@gmail.com">Email me</a>
-</div>
+<nav class="dock glass" id="dock" aria-label="Page timeline"></nav>
+<button type="button" class="motion glass" id="motion" hidden></button>
+<dialog id="player"><button type="button" class="round" id="close" aria-label="Close video">&times;</button><div id="frame"></div></dialog>
 
-<footer class="foot">
-  <div class="wrap">
-    <span>Najaf Ali<span class="dot">.</span> Video editor · AI video producer · Content creator</span>
-    <span class="foot-right">Islamabad, Pakistan — working remote worldwide</span>
-  </div>
-</footer>
-
-<div class="modal" id="ctaModal" hidden>
-  <div class="modal-bg" data-cta-close></div>
-  <div class="cta-box glass" role="dialog" aria-modal="true" aria-label="Contact Najaf Ali">
-    <button class="modal-close glass" type="button" data-cta-close aria-label="Close">×</button>
-    <p class="cta-kicker">Start a project</p>
-    <h3>Send the brief — I'll reply the same day.</h3>
-    <div class="cta-lines">
-      <div class="cta-row">
-        <a href="mailto:najaf9159@gmail.com"><span>Email</span><strong>najaf9159@gmail.com</strong></a>
-        <button class="copy" type="button" data-copy="najaf9159@gmail.com" aria-label="Copy email address">Copy</button>
-      </div>
-      <div class="cta-row">
-        <a href="tel:+923186064612"><span>Phone &amp; WhatsApp</span><strong>+92 318 6064612</strong></a>
-        <button class="copy" type="button" data-copy="+923186064612" aria-label="Copy phone number">Copy</button>
-      </div>
-    </div>
-    <p class="cta-note">Or message on WhatsApp — same number.</p>
-  </div>
-</div>
-
-<div class="modal" id="modal" hidden>
-  <div class="modal-bg" data-close></div>
-  <div class="modal-box" role="dialog" aria-modal="true" aria-label="Video player">
-    <button class="modal-close glass" type="button" data-close aria-label="Close video">×</button>
-    <button class="nav-vid prev" id="prevVid" type="button" aria-label="Previous video">‹</button>
-    <button class="nav-vid next" id="nextVid" type="button" aria-label="Next video">›</button>
-    <div class="frame" id="frame"></div>
-    <div class="modal-foot"><p class="modal-title" id="modalTitle"></p><a class="modal-yt" id="modalYt" href="#" target="_blank" rel="noopener">Open on YouTube ↗</a></div>
-  </div>
-</div>
-
-<script src="videos.js"></script>
-<script src="app.js"></script>
+<script src="videos.js?v=2"></script>
+<script src="app.js?v=2"></script>
+<script type="module" src="scene.js?v=2"></script>
 </body>
 </html>
