@@ -74,9 +74,16 @@ const menu = [
   ['Podcast episode', 'up to 60 min', 90, 'Podcast episodes'],
   ['Motion animation', 'up to 30 sec', 60, 'Animations'],
   ['Real estate video', 'up to 2 min', 50, 'Real estate videos']];
+const inside = [                       // what comes with each video, same order as above
+  ['A strong first 3 seconds', 'Styled captions', 'Clean voice and music', '9:16, ready to post'],
+  ['Hook and call to action', 'Text and product shots', 'Music and sound effects', '9:16, 1:1 or 4:5'],
+  ['Story cut, no dead air', 'B-roll, text and zooms', 'Clean voice and music', 'Up to 4K, 16:9'],
+  ['Pauses and filler words out', 'Camera switching', 'Noise clean-up, even volume', 'Intro and name titles'],
+  ['Your script turned into scenes', 'Your brand colors and logo', 'Music and sound effects', 'Any size you need'],
+  ['Best shots in a smooth order', 'Color correction', 'Titles and property details', 'Music, 16:9 or 9:16']];
 const off = n => n >= 16 ? .2 : n >= 8 ? .1 : 0;
 const qty = [8, 0, 0, 0, 0, 0], money = n => '$' + n.toLocaleString('en-US');
-$('#pick').innerHTML = menu.map((m, i) => `<div class="item"><div><strong>${m[0]}</strong><span>${m[1]}</span></div><em>$${m[2]}</em><div class="step"><button type="button" data-i="${i}" data-d="-1" aria-label="One less ${m[0]}">&minus;</button><input id="q${i}" inputmode="numeric" maxlength="2" value="0" aria-label="How many: ${m[0]}"><button type="button" data-i="${i}" data-d="1" aria-label="One more ${m[0]}">+</button></div></div>`).join('') + '<p class="deal"><b>8 or more videos</b> 10% off <i></i> <b>16 or more</b> 20% off</p>';
+$('#pick').innerHTML = menu.map((m, i) => `<div class="item"><div><strong>${m[0]}</strong><span>${m[1]}</span><button type="button" class="more" data-more="${i}" aria-expanded="${!i}" aria-controls="inc${i}" aria-label="What is included: ${m[0]}">What's included</button></div><em>$${m[2]}</em><div class="step"><button type="button" data-i="${i}" data-d="-1" aria-label="One less ${m[0]}">&minus;</button><input id="q${i}" inputmode="numeric" maxlength="2" value="0" aria-label="How many: ${m[0]}"><button type="button" data-i="${i}" data-d="1" aria-label="One more ${m[0]}">+</button></div><div class="inc${i ? '' : ' open'}" id="inc${i}"><ul>${[...inside[i], 'Revisions'].map(t => `<li>${t}</li>`).join('')}</ul></div></div>`).join('') + '<p class="deal"><b>8 or more videos</b> 10% off <i></i> <b>16 or more</b> 20% off</p>';
 $('#quick').innerHTML = [[1, 'Try 1'], [8, '8 Shorts'], [16, '16 Shorts'], [30, '30 Shorts']].map(q => `<button type="button" data-n="${q[0]}">${q[1]}</button>`).join('');
 let shown = 0, sumRun = 0;
 const order = () => {
@@ -97,7 +104,9 @@ const total2 = () => {
   $('#copied').textContent = '';
 };
 const setQ = (i, v) => { qty[i] = clamp(Math.round(v) || 0, 0, 60); total2(); };
-$('#pick').onclick = e => { const b = e.target.closest('button'); if (b) setQ(+b.dataset.i, qty[b.dataset.i] + +b.dataset.d); };
+$('#pick').onclick = e => { const b = e.target.closest('button');
+  if (b && b.dataset.more) { const was = b.getAttribute('aria-expanded') === 'true'; $$('.more').forEach(m => { const v = m === b && !was; m.setAttribute('aria-expanded', v); $('#inc' + m.dataset.more).classList.toggle('open', v); }); }
+  else if (b) setQ(+b.dataset.i, qty[b.dataset.i] + +b.dataset.d); };
 $('#pick').addEventListener('input', e => setQ(+e.target.id.slice(1), +e.target.value.replace(/\D/g, '')));
 $('#pick').addEventListener('focusout', total2);
 $('#quick').onclick = e => { const b = e.target.closest('button'); if (b) { qty.fill(0); setQ(0, +b.dataset.n); } };
@@ -106,6 +115,11 @@ $('#upwork').onclick = () => {
   navigator.clipboard.writeText(`Hi Najaf, I found you through CleanTheCut. I would like ${o.text}. Price shown: ${money(o.cost)}.`).then(() => $('#copied').textContent = 'Your order is copied. Paste it in your Upwork message.', () => {});
 };
 total2();
+
+/* ---- email: opens Gmail in the browser on computers, the mail app on phones ---- */
+const mail = $('#mail');
+if (matchMedia('(hover:hover) and (pointer:fine)').matches) { mail.href = 'https://mail.google.com/mail/?view=cm&fs=1&to=cleanthecut@gmail.com&su=New%20project'; mail.target = '_blank'; mail.rel = 'noopener'; }
+mail.addEventListener('click', () => navigator.clipboard?.writeText('cleanthecut@gmail.com').then(() => $('#mailNote').textContent = 'Email address copied too, in case your mail does not open.', () => {}));
 
 /* ---- 3D room: loads only when someone asks for it ---- */
 $('#roomOpen').onclick = e => {
@@ -127,20 +141,40 @@ if (matchMedia('(hover:hover)').matches) {
   document.addEventListener('pointerout', e => { const el = e.target.closest?.('.shot'); if (el && !el.contains(e.relatedTarget)) { el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg'); } });
 }
 
-/* ---- the cut demo: [words, seconds, cut?] ---- */
-const take = [['So,', .5, 1], ['um,', .8, 1], ['people decide', 1.1], ['…', 1.4, 1], ['like,', .6, 1], ['in the first', .9], ['uh,', .7, 1], ['three seconds', 1.2], ['…', 1.6, 1], ['you know,', .8, 1], ['whether to stay.', 1.3]];
+/* ---- the cut demo: [words, seconds, cut?, waveform]. Times match assets/take-raw.mp3 and take-clean.mp3 ---- */
+const take = [["So, um,",1.11,1,[36,39,58,53,39,52,57,57,20,8,5,5,5,5]],["people decide",1.08,0,[35,37,38,50,30,47,41,69,72,88,65,17,16,5]],["…",0.9,1,[5,5,5,5,5,5,5,5,5,5,5,5]],["like,",0.83,1,[16,26,69,64,50,30,17,8,5,5,5]],["in the first",0.65,0,[44,42,58,16,60,60,48,16]],["uh,",0.74,1,[5,47,65,57,34,13,5,5,5,5]],["three seconds",0.81,0,[37,34,38,33,66,23,28,16,22,5]],["…",1.1,1,[5,5,5,5,5,5,5,5,5,5,5,5,5,5]],["you know,",0.85,1,[17,26,34,59,62,63,26,10,5,5,5]],["whether to stay.",0.92,0,[20,65,68,47,26,42,49,58,65,61,11,6]]];
 const raw = take.reduce((a, t) => a + t[1], 0), clean = take.reduce((a, t) => a + (t[2] ? 0 : t[1]), 0);
 const track = $('#track'), line = $('#headline'), clock = $('#clock'), state = $('#state'), cutBtn = $('#cutBtn');
 $('#script').innerHTML = take.map(t => `<span class="${t[2] ? 'x' : ''}">${t[0]}</span>`).join(' ');
-let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-line.insertAdjacentHTML('beforebegin', take.map(t => `<div class="clip${t[2] ? ' x' : ''}">${Array.from({ length: Math.round(t[1] * 13) }, () => `<i style="height:${t[0] === '…' ? 4 + rnd() * 5 : 18 + rnd() * 62}%"></i>`).join('')}</div>`).join(''));
+line.insertAdjacentHTML('beforebegin', take.map(t => `<div class="clip${t[2] ? ' x' : ''}">${t[3].map(p => `<i style="height:${p}%"></i>`).join('')}</div>`).join(''));
 const clips = $$('.clip', track), words = $$('#script span');
 const size = () => { const w = track.clientWidth - 16 - clips.length * (innerWidth < 601 ? 2 : 4); clips.forEach((c, i) => c.style.width = w * take[i][1] / raw + 'px'); };
 new ResizeObserver(size).observe(track);
 const sec = s => `0:${s.toFixed(1).padStart(4, '0')}`;
 let run = 0, isCut = false;
-const reset = () => { run++; isCut = false; clips.forEach(c => c.classList.remove('gone')); words.forEach(w => w.classList.remove('gone')); line.style.left = '0px'; clock.textContent = sec(raw); state.textContent = 'Raw take'; cutBtn.textContent = 'Make the cut'; };
-const finish = () => { isCut = true; state.textContent = `Clean cut, was ${sec(raw)}`; clock.textContent = sec(clean); cutBtn.textContent = 'Show the raw take'; };
+/* sound: plays only when someone presses the button */
+const hearBtn = $('#hear'), sound = new Audio(); sound.preload = 'none';
+const hearLabel = () => { $('span', hearBtn).textContent = !sound.paused ? 'Stop' : isCut ? 'Hear the clean cut' : 'Hear the raw take'; $('path', hearBtn).setAttribute('d', sound.paused ? 'M5 2.5v13l10.5-6.5z' : 'M4 4h10v10H4z'); };
+const hush = () => { sound.pause(); clips.forEach(c => c.classList.remove('now')); words.forEach(w => w.classList.remove('now')); };
+const follow = me => {
+  if (me !== run || sound.paused) return;
+  let t = sound.currentTime - (isCut ? .03 : 0), i = 0; const on = take.map((_, n) => n).filter(n => !isCut || !take[n][2]);
+  while (i < on.length - 1 && t >= take[on[i]][1]) t -= take[on[i++]][1];
+  const n = on[i], c = clips[n];
+  line.style.left = c.offsetLeft + clamp(t / take[n][1]) * c.offsetWidth + 'px'; clock.textContent = sec(Math.min(sound.currentTime, isCut ? clean : raw));
+  clips.forEach((e, k) => e.classList.toggle('now', k === n)); words.forEach((e, k) => e.classList.toggle('now', k === n));
+  requestAnimationFrame(() => follow(me));
+};
+const atRest = () => { hush(); hearLabel(); clock.textContent = sec(isCut ? clean : raw); };
+sound.addEventListener('ended', atRest);
+hearBtn.onclick = () => {
+  if (!sound.paused) return atRest();
+  touched = true; if (!isCut) reset(); const me = ++run; sound.src = `assets/take-${isCut ? 'clean' : 'raw'}.mp3`;
+  sound.play().then(() => { hearLabel(); follow(me); }, () => { hearLabel(); $('span', hearBtn).textContent = 'Sound is blocked here'; });
+};
+let touched = false;
+const reset = () => { run++; hush(); isCut = false; clips.forEach(c => c.classList.remove('gone')); words.forEach(w => w.classList.remove('gone')); line.style.left = '0px'; clock.textContent = sec(raw); state.textContent = 'Raw take'; cutBtn.textContent = 'Make the cut'; hearLabel(); };
+const finish = () => { isCut = true; state.textContent = `Clean cut, was ${sec(raw)}`; clock.textContent = sec(clean); cutBtn.textContent = 'Show the raw take'; hearLabel(); };
 const cut = () => {
   reset(); const me = run;
   if (calm.matches) { clips.forEach((c, i) => { if (take[i][2]) { c.classList.add('gone'); words[i].classList.add('gone'); } }); finish(); line.style.left = clips.at(-1).offsetLeft + clips.at(-1).offsetWidth + 'px'; return; }
@@ -159,8 +193,8 @@ const cut = () => {
   };
   requestAnimationFrame(f);
 };
-reset(); cutBtn.onclick = () => isCut ? reset() : cut();
-const ed = $('#editor'); ed.dataset.go = 1; ed.addEventListener('go', () => setTimeout(cut, 1200));
+reset(); cutBtn.onclick = () => { touched = true; isCut ? reset() : cut(); };
+const ed = $('#editor'); ed.dataset.go = 1; ed.addEventListener('go', () => setTimeout(() => { if (!touched) cut(); }, 1200));
 
 /* ---- question box ---- */
 const qa = [
