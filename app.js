@@ -198,7 +198,7 @@ const ed = $('#editor'); ed.dataset.go = 1; ed.addEventListener('go', () => setT
 
 /* ---- question box ---- */
 const qa = [
-  ['How fast do you deliver?', 'Short videos come back in 48 to 72 hours. For longer videos we agree the date before we start.'],
+  ['How fast do you deliver?', 'Short videos come back in 24 to 48 hours. For longer videos we agree the date before we start.'],
   ['What does it cost?', 'Shorts are $30 each. Order 8 or more videos for 10% off, or 16 or more for 20% off. The price builder on this page shows your total.'],
   ['How do I send footage?', 'Share a Google Drive, Dropbox or Frame.io link. We confirm once everything has arrived.'],
   ['Can I talk to a person?', 'Of course. Message +92 318 6064612 on WhatsApp or email cleanthecut@gmail.com and we will pick it up from there.']];
