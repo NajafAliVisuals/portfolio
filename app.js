@@ -40,7 +40,6 @@ const sharp = (img, v) => {            // swap in YouTube's large cover when it 
 };
 const framed = /claude/.test(location.hostname);   // the preview blocks outside pictures and players
 const show = c => {
-  $('#blurb').textContent = c.blurb.replace(/ — /g, ': ');
   $$('button', tabs).forEach(b => b.setAttribute('aria-pressed', b.dataset.id === c.id));
   rail.innerHTML = c.videos.map((v, i) => `<article class="card" style="--r:${v.tall ? .5625 : 1.7778}"><a class="shot" data-i="${i}" href="${esc(v.url)}" target="_blank" rel="noopener" aria-label="Play ${esc(v.title)}"><img alt="" src="${esc(v.cover || `thumbs/${v.id}.jpg`)}"><span class="play"><svg viewBox="0 0 18 18" width="18"><path d="M5 2.5v13l10.5-6.5z"/></svg></span></a><h3>${esc(v.title)}</h3></article>`).join('');
   rail.scrollTo({ left: 0, behavior: 'instant' });
@@ -67,25 +66,65 @@ const play = v => { $('#frame').innerHTML = `<iframe style="--r:${v.tall ? .5625
 box.addEventListener('close', () => $('#frame').innerHTML = '');
 $('#close').onclick = () => box.close(); box.onclick = e => { if (e.target === box) box.close(); };
 
-/* ---- plans ---- */
-$('#plans').innerHTML = [
-  ['First Cut', 360, ['8 short videos', 'Styled captions', 'One brand template', 'Delivered in 72 hours']],
-  ['Clean Cut', 760, ['16 short videos', '2 full podcast episodes', 'Thumbnails and titles', 'Delivered in 48 hours'], 1],
-  ['Full Cut', 1450, ['28 short videos', '4 full podcast episodes', 'Motion graphics and intro', 'A dedicated editor']]
-].map(([n, p, l, m]) => `<article class="plan glass${m ? ' main' : ''}" data-go="1"><h3>${n}</h3><div class="price">$<span data-p="${p}">${p.toLocaleString('en-US')}</span><small> a month</small></div><ul>${l.map(x => `<li>${x}</li>`).join('')}</ul><a class="btn${m ? ' white' : ''}" href="#start">Choose ${n}</a></article>`).join('');
-$$('.plan').forEach(p => p.addEventListener('go', () => { const s = $('[data-p]', p); count(s, +s.dataset.p); }));
+/* ---- price builder: change prices here (and in the assistant's facts) ---- */
+const menu = [
+  ['Short or Reel', 'up to 60 sec', 30, 'Shorts'],
+  ['Ad or UGC', 'up to 60 sec', 45, 'Ads'],
+  ['YouTube video', 'up to 10 min', 80, 'YouTube videos'],
+  ['Podcast episode', 'up to 60 min', 90, 'Podcast episodes'],
+  ['Motion animation', 'up to 30 sec', 60, 'Animations'],
+  ['Real estate video', 'up to 2 min', 50, 'Real estate videos']];
+const off = n => n >= 16 ? .2 : n >= 8 ? .1 : 0;
+const qty = [8, 0, 0, 0, 0, 0], money = n => '$' + n.toLocaleString('en-US');
+$('#pick').innerHTML = menu.map((m, i) => `<div class="item"><div><strong>${m[0]}</strong><span>${m[1]}</span></div><em>$${m[2]}</em><div class="step"><button type="button" data-i="${i}" data-d="-1" aria-label="One less ${m[0]}">&minus;</button><input id="q${i}" inputmode="numeric" maxlength="2" value="0" aria-label="How many: ${m[0]}"><button type="button" data-i="${i}" data-d="1" aria-label="One more ${m[0]}">+</button></div></div>`).join('') + '<p class="deal"><b>8 or more videos</b> 10% off <i></i> <b>16 or more</b> 20% off</p>';
+$('#quick').innerHTML = [[1, 'Try 1'], [8, '8 Shorts'], [16, '16 Shorts'], [30, '30 Shorts']].map(q => `<button type="button" data-n="${q[0]}">${q[1]}</button>`).join('');
+let shown = 0, sumRun = 0;
+const order = () => {
+  const n = qty.reduce((a, q) => a + q, 0), full = qty.reduce((a, q, i) => a + q * menu[i][2], 0), cost = Math.round(full * (1 - off(n)));
+  return { n, full, cost, text: menu.map((m, i) => qty[i] ? `${qty[i]} x ${m[0]}` : '').filter(Boolean).join(', ') };
+};
+const total2 = () => {
+  const o = order();
+  qty.forEach((q, i) => { const e = $('#q' + i); if (document.activeElement !== e) e.value = q; e.closest('.item').classList.toggle('on', q > 0); });
+  $$('#quick button').forEach(b => b.setAttribute('aria-pressed', o.n === +b.dataset.n && qty[0] === o.n));
+  $('#count').textContent = o.n ? `${o.n} video${o.n > 1 ? 's' : ''}, about ${money(Math.round(o.cost / o.n))} each` : 'Add a video to start';
+  $('#save').textContent = o.full > o.cost ? `You save ${money(o.full - o.cost)}` : o.n ? `${8 - o.n} more for 10% off` : '';
+  $('#reel').innerHTML = qty.map((q, i) => Array.from({ length: q }, () => `<i class="k${i}" style="flex:${[1, 1.3, 2.4, 3, 1.6, 1.8][i]}"></i>`).join('')).join('');
+  const from = shown, me = ++sumRun, t0 = performance.now(); shown = o.cost;
+  const f = t => { if (me !== sumRun) return; const k = calm.matches ? 1 : clamp((t - t0) / 500), v = Math.round(from + (o.cost - from) * (1 - (1 - k) ** 3)); $('#total2').textContent = money(v); if (k < 1) requestAnimationFrame(f); };
+  requestAnimationFrame(f);
+  $('#wa').href = 'https://wa.me/923186064612?text=' + encodeURIComponent(o.n ? `Hi CleanTheCut, I would like ${o.text}. The site shows ${money(o.cost)}.` : 'Hi CleanTheCut, I have a question.');
+  $('#copied').textContent = '';
+};
+const setQ = (i, v) => { qty[i] = clamp(Math.round(v) || 0, 0, 60); total2(); };
+$('#pick').onclick = e => { const b = e.target.closest('button'); if (b) setQ(+b.dataset.i, qty[b.dataset.i] + +b.dataset.d); };
+$('#pick').addEventListener('input', e => setQ(+e.target.id.slice(1), +e.target.value.replace(/\D/g, '')));
+$('#pick').addEventListener('focusout', total2);
+$('#quick').onclick = e => { const b = e.target.closest('button'); if (b) { qty.fill(0); setQ(0, +b.dataset.n); } };
+$('#upwork').onclick = () => {
+  const o = order(); if (!o.n || !navigator.clipboard) return;
+  navigator.clipboard.writeText(`Hi Najaf, I found you through CleanTheCut. I would like ${o.text}. Price shown: ${money(o.cost)}.`).then(() => $('#copied').textContent = 'Your order is copied. Paste it in your Upwork message.', () => {});
+};
+total2();
+
+/* ---- 3D room: loads only when someone asks for it ---- */
+$('#roomOpen').onclick = e => {
+  if (framed) return; e.preventDefault();
+  const f = document.createElement('iframe'); f.src = e.currentTarget.href; f.title = '360 degree living room'; f.allow = 'fullscreen; accelerometer; gyroscope'; f.allowFullscreen = true;
+  $('#roomStage').replaceChildren(f);
+};
 
 /* ---- cards lean toward the pointer ---- */
 if (matchMedia('(hover:hover)').matches) {
   const lean = e => {
     if (calm.matches) return;
-    const el = e.target.closest?.('.shot,.plan'); if (!el) return;
-    const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height, k = el.matches('.plan') ? 7 : 11;
+    const el = e.target.closest?.('.shot'); if (!el) return;
+    const r = el.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height, k = 11;
     el.style.setProperty('--ry', (x - .5) * k + 'deg'); el.style.setProperty('--rx', (.5 - y) * k + 'deg');
     el.style.setProperty('--mx', x * 100 + '%'); el.style.setProperty('--my', y * 100 + '%');
   };
   document.addEventListener('pointermove', lean, { passive: true });
-  document.addEventListener('pointerout', e => { const el = e.target.closest?.('.shot,.plan'); if (el && !el.contains(e.relatedTarget)) { el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg'); } });
+  document.addEventListener('pointerout', e => { const el = e.target.closest?.('.shot'); if (el && !el.contains(e.relatedTarget)) { el.style.setProperty('--rx', '0deg'); el.style.setProperty('--ry', '0deg'); } });
 }
 
 /* ---- the cut demo: [words, seconds, cut?] ---- */
@@ -125,10 +164,10 @@ const ed = $('#editor'); ed.dataset.go = 1; ed.addEventListener('go', () => setT
 
 /* ---- question box ---- */
 const qa = [
-  ['How fast do you deliver?', 'Short videos come back in 48 to 72 hours, depending on your plan. Full episodes take a little longer and we agree the date before we start.'],
-  ['What does it cost?', 'Plans start at $360 a month for 8 short videos. One-off projects are quoted before any work begins.'],
+  ['How fast do you deliver?', 'Short videos come back in 48 to 72 hours. For longer videos we agree the date before we start.'],
+  ['What does it cost?', 'Shorts are $30 each. Order 8 or more videos for 10% off, or 16 or more for 20% off. The price builder on this page shows your total.'],
   ['How do I send footage?', 'Share a Google Drive, Dropbox or Frame.io link. We confirm once everything has arrived.'],
-  ['Can I talk to a person?', 'Of course. Message +92 318 6064612 on WhatsApp or email najaf9159@gmail.com and we will pick it up from there.']];
+  ['Can I talk to a person?', 'Of course. Message +92 318 6064612 on WhatsApp or email cleanthecut@gmail.com and we will pick it up from there.']];
 const log = $('#log'), say = (t, me) => { const d = document.createElement('div'); d.className = 'msg' + (me ? ' me' : ''); d.textContent = t; log.append(d); log.scrollTo({ top: 9e9, behavior: 'smooth' }); return d; };
 say('Hi, this is the CleanTheCut assistant. What would you like to know?'); say(qa[0][0], 1); say(qa[0][1]);
 $('#asks').innerHTML = qa.map((q, i) => `<button type="button" data-i="${i}">${q[0]}</button>`).join('');
@@ -138,7 +177,7 @@ $('#aiNote').hidden = !CHAT_URL;
 const history = []; let busy = false;
 const canned = q => {
   const hit = [[/how fast|deliver|turnaround|long|hours|days|time/i, 0], [/cost|price|much|plan|package|budget|\$/i, 1], [/footage|upload|drive|dropbox|frame|send/i, 2], [/person|human|talk|call|whatsapp|contact|email/i, 3]].find(h => h[0].test(q));
-  return hit ? qa[hit[1]][1] : 'I am not sure about that one. Message +92 318 6064612 on WhatsApp or email najaf9159@gmail.com and a person will answer.';
+  return hit ? qa[hit[1]][1] : 'I am not sure about that one. Message +92 318 6064612 on WhatsApp or email cleanthecut@gmail.com and a person will answer.';
 };
 const reply = async q => {
   if (!CHAT_URL || framed) { await new Promise(r => setTimeout(r, calm.matches ? 0 : 900)); return canned(q); }
@@ -172,7 +211,7 @@ new IntersectionObserver(e => { const v = e[0].isIntersecting; launch.classList.
 /* ---- ticker, process line, closing mark, timeline dock: all follow the scroll ---- */
 const lineup = ['Podcasts', 'Shorts', 'Reels', 'Ads', 'UGC', 'Documentary', 'Real estate', 'Motion'];
 const one = lineup.map(s => `${s}<svg><use href="#mark"/></svg>`).join(''); $('#ticker').innerHTML = one + one;
-const parts = [['top', 'Intro', 3], ['cut', 'The cut', 2], ['work', 'Work', 3], ['process', 'Process', 2], ['packages', 'Plans', 3], ['proof', 'Proof', 2], ['ask', 'Ask', 2], ['start', 'Start', 2]];
+const parts = [['top', 'Intro', 3], ['cut', 'The cut', 2], ['work', 'Work', 3], ['process', 'Process', 2], ['packages', 'Prices', 3], ['room', '3D', 2], ['proof', 'Proof', 2], ['ask', 'Ask', 2], ['start', 'Start', 2]];
 const dock = $('#dock'); dock.innerHTML = parts.map(p => `<a href="#${p[0]}" style="flex:${p[2]}" aria-label="${p[1]}">${p[1]}</a>`).join('') + '<i></i>';
 const chips = $$('a', dock), pin = $('i', dock), secs = parts.map(p => $('#' + p[0])), steps = $('#steps'), lis = $$('li', steps);
 const navs = $$('.nav nav a'), bl = $('#bl'), br = $('#br'), tick = $('#ticker'), end = $('#start');
@@ -205,5 +244,5 @@ if (calm.asks) { const label = () => { sw.textContent = calm.matches ? 'Turn on 
   sw.onclick = () => { calm.set(!calm.matches); label(); if (calm.matches) tick.style.transform = 'none'; prevY = scrollY; vel = 0; dirty = true; if (!calm.matches) $$('[data-count]').forEach(b => count(b, +b.dataset.count)); }; }
 
 /* ---- what rises in ---- */
-$$('.head').forEach(h => rise([h])); rise([ed]); rise(lis, .1); rise($$('.plan'), .12); rise($$('.quotes figure'), .12); rise([$('.ask>div'), chatHome], .15); rise([$('.start h2'), $('.start .row')], .12);
+$$('.head').forEach(h => rise([h])); rise([ed]); rise(lis, .1); rise([$('.order')]); rise($$('.pay li'), .1); rise([$('#roomStage')]); rise($$('.quotes figure'), .12); rise([$('.ask>div'), chatHome], .15); rise([$('.start h2'), $('.start .row')], .12);
 }

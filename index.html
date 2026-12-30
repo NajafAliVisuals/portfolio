@@ -15,7 +15,7 @@
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Cpath transform='translate(1.3 -5.8)' d='M55.875 8.412A42 42 0 0 0 37.875 90.212Z' fill='%230a0d14'/%3E%3Cpath transform='translate(-1.3 5.8)' d='M62.125 9.788A42 42 0 0 1 44.125 91.588Z' fill='%2312309e'/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&display=swap">
-<link rel="stylesheet" href="styles.css?v=4">
+<link rel="stylesheet" href="styles.css?v=5">
 <script>
 // Visitors whose device asks for less motion get a still page, and a button to turn motion on.
 { let saved = null; try { saved = localStorage.getItem('ctc-motion'); } catch {}
@@ -29,7 +29,7 @@
 
 <header class="nav glass">
   <a class="logo" href="#top"><svg width="28" height="28" aria-hidden="true"><use href="#mark"/></svg><span>CleanTheCut</span></a>
-  <nav aria-label="Main"><a href="#work">Work</a><a href="#packages">Packages</a><a href="#proof">Proof</a><a href="#ask">Ask us</a></nav>
+  <nav aria-label="Main"><a href="#work">Work</a><a href="#packages">Prices</a><a href="#room">3D room</a><a href="#ask">Ask us</a></nav>
   <a class="btn black" href="#start">Start a project</a>
 </header>
 
@@ -41,8 +41,8 @@
   <div class="veil" aria-hidden="true"></div>
   <div class="wrap hero-text">
     <h1><span class="line"><span>Edits people</span></span><span class="line"><span>watch to the end</span></span></h1>
-    <p>CleanTheCut is a video editing studio for podcasts, brands and creators. Send us the raw footage and get back videos that are ready to post.</p>
-    <div class="row"><a class="btn blue" href="#start">Start a project</a><a class="btn glass" href="#work">See our work</a></div>
+    <p>You send raw footage. We send back videos ready to post.</p>
+    <div class="row"><a class="btn blue" href="#packages">See your price</a><a class="btn glass" href="#work">See our work</a></div>
   </div>
   <div class="wrap stats-wrap"><dl class="stats glass">
     <div><dt>clients worked with</dt><dd><b data-count="100">100</b>+</dd></div>
@@ -52,7 +52,7 @@
 </section>
 
 <section class="wrap cut" id="cut">
-  <div class="head"><h2>Watch a cut happen</h2><p>Every um, pause and false start gives people a reason to scroll. This is what we do to a raw take.</p></div>
+  <div class="head"><h2>Watch a cut happen</h2></div>
   <div class="editor glass" id="editor">
     <p class="script" id="script"></p>
     <div class="track" id="track" aria-hidden="true"><i class="head-line" id="headline"></i></div>
@@ -62,7 +62,7 @@
 </section>
 
 <section class="work" id="work">
-  <div class="wrap head"><h2>Watch the work first</h2><p id="blurb"></p></div>
+  <div class="wrap head"><h2>Watch the work first</h2></div>
   <div class="wrap"><div class="tabs" id="tabs" role="group" aria-label="Type of video"></div></div>
   <div class="rail" id="rail" tabindex="0" aria-label="Videos"></div>
   <div class="wrap arrows"><button type="button" id="prev" class="round glass" aria-label="Previous videos"><svg viewBox="0 0 20 20" width="20"><path d="M12.5 4 6.5 10l6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button><button type="button" id="next" class="round glass" aria-label="Next videos"><svg viewBox="0 0 20 20" width="20"><path d="m7.5 4 6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></button></div>
@@ -71,41 +71,57 @@
 <div class="ticker" aria-hidden="true"><div id="ticker"></div></div>
 
 <section class="wrap process" id="process">
-  <div class="head"><h2>From raw to ready in five steps</h2></div>
+  <div class="head"><h2>How it works</h2></div>
   <ol id="steps">
-    <li><h3>Brief</h3><p>You send the footage, a reference you like and where it will be posted.</p></li>
-    <li><h3>Selects</h3><p>We pick the strongest moments and agree the hook with you.</p></li>
-    <li><h3>Rough cut</h3><p>You see the story and the pacing before any styling goes on.</p></li>
-    <li><h3>Polish</h3><p>Captions, sound, colour and motion graphics.</p></li>
-    <li><h3>Deliver</h3><p>16:9, 9:16, 1:1 or 4:5, up to 4K, by Drive, Dropbox or Frame.io.</p></li>
+    <li><h3>Brief</h3><p>You send footage and a reference.</p></li>
+    <li><h3>Selects</h3><p>We pick the best moments.</p></li>
+    <li><h3>Rough cut</h3><p>You check the story first.</p></li>
+    <li><h3>Polish</h3><p>Captions, sound, colour, motion.</p></li>
+    <li><h3>Deliver</h3><p>Any format, up to 4K.</p></li>
   </ol>
 </section>
 
 <section class="packages" id="packages"><div class="wrap">
-  <div class="head"><h2>Pick a monthly plan</h2><p>Every plan comes with captions, sound clean-up and structured revisions.</p></div>
-  <div class="plans" id="plans"></div>
+  <div class="head"><h2>Pick your videos, see your price</h2></div>
+  <div class="order glass">
+    <div class="pick" id="pick"></div>
+    <aside class="sum">
+      <div class="quick" id="quick" role="group" aria-label="Quick picks"></div>
+      <div class="reel" id="reel" aria-hidden="true"></div>
+      <div class="total" aria-live="polite"><span id="count"></span><b id="total2">$0</b><small id="save"></small></div>
+      <a class="btn white" id="upwork" href="https://www.upwork.com/freelancers/~01866dc22a7f97286e" target="_blank" rel="noopener">Order on Upwork</a>
+      <a class="btn ghost" id="wa" href="https://wa.me/923186064612" target="_blank" rel="noopener">Ask on WhatsApp</a>
+      <p id="copied" role="status"></p>
+    </aside>
+  </div>
+  <ol class="pay"><li><b>You order on Upwork</b><span>Pay by card or bank</span></li><li><b>Upwork holds the money</b><span>Not us</span></li><li><b>You approve the video</b><span>Then we get paid</span></li></ol>
 </div></section>
 
 <!-- When written client reviews arrive, add them here as <figure class="glass"><blockquote>...</blockquote><figcaption>Name, company</figcaption></figure> -->
+<section class="wrap room" id="room">
+  <div class="head"><h2>We build 3D rooms too</h2></div>
+  <div class="room-stage" id="roomStage"><a id="roomOpen" href="https://njx545.github.io/ground-floor-interior-360/" target="_blank" rel="noopener"><img src="assets/room360-poster.jpg" alt="3D living room with a white sofa and a sea view" loading="lazy" width="1600" height="900"><span class="btn glass">Walk inside, 360°</span></a></div>
+</section>
+
 <section class="wrap reviews" id="proof">
-  <div class="head"><h2>Proof you can check</h2><p>These numbers come from our editor Najaf Ali's public Upwork profile, seen on 30 December 2026.</p></div>
+  <div class="head"><h2>Proof you can check</h2></div>
   <div class="quotes">
     <figure class="glass"><div class="fact"><b data-p="100">100</b>%</div><figcaption>Job Success on Upwork, with a verified identity</figcaption></figure>
     <figure class="glass"><div class="fact">4.5<small> out of 5</small></div><figcaption>Average client rating on Upwork</figcaption></figure>
     <figure class="glass"><div class="names">Vuokatti Cup, Seawolves Rugby, Absolute Cosmetics, Keytomic, Point Realty, Prop Firm Expo London</div><figcaption>Some of the names in our reel</figcaption></figure>
   </div>
-  <p class="note"><a href="https://www.upwork.com/freelancers/~01866dc22a7f97286e" target="_blank" rel="noopener">See the Upwork profile</a></p>
+  <p class="note"><a href="https://www.upwork.com/freelancers/~01866dc22a7f97286e" target="_blank" rel="noopener">See our editor Najaf Ali's Upwork profile</a></p>
 </section>
 
 <section class="wrap ask" id="ask">
-  <div><h2>Ask now, get an answer now</h2><p>Our assistant knows the prices, the process and the turnaround. If it cannot help, it passes you to a person on WhatsApp.</p></div>
+  <div><h2>Ask now, get an answer now</h2></div>
   <div class="chat-home" id="chatHome"><div class="chat glass" id="chat"><div class="chat-top"><svg width="30" height="30" aria-hidden="true"><use href="#mark"/></svg><strong>CleanTheCut assistant</strong><button type="button" class="round" id="chatClose" aria-label="Close chat">&times;</button></div><div class="log" id="log" aria-live="polite"></div><div class="asks" id="asks"></div><form class="type" id="typeForm"><label class="hide" for="typed">Your question</label><input id="typed" type="text" maxlength="500" autocomplete="off" placeholder="Type your question"><button class="round" type="submit" aria-label="Send"><svg viewBox="0 0 20 20" width="20" aria-hidden="true"><path d="M10 16V4m0 0L5 9m5-5 5 5" fill="none" stroke="currentColor" stroke-width="2"/></svg></button></form><p class="small" id="aiNote" hidden>Answers come from an AI assistant. For anything important, check with us on WhatsApp.</p></div></div>
 </section>
 
 <section class="start" id="start"><div class="wrap">
   <svg class="bigmark" id="bigmark" viewBox="-12 -14 124 128" aria-hidden="true"><defs><linearGradient id="g1" x1="0" y1="0" x2=".7" y2="1"><stop stop-color="#fff" stop-opacity=".9"/><stop offset=".5" stop-color="#9db8ff" stop-opacity=".28"/><stop offset="1" stop-color="#fff" stop-opacity=".5"/></linearGradient><linearGradient id="g2" x1=".2" y1="0" x2=".7" y2="1"><stop stop-color="#7f9dff" stop-opacity=".9"/><stop offset=".55" stop-color="#3f66e0" stop-opacity=".35"/><stop offset="1" stop-color="#c3d5f8" stop-opacity=".8"/></linearGradient></defs><g id="bl"><path d="M55.875 8.412A42 42 0 0 0 37.875 90.212Z" fill="url(#g1)" stroke="#fff" stroke-width=".7"/></g><g id="br"><path d="M62.125 9.788A42 42 0 0 1 44.125 91.588Z" fill="url(#g2)" stroke="#fff" stroke-width=".7"/></g></svg>
   <h2>Send us one video and see the difference</h2>
-  <div class="row"><a class="btn white" href="mailto:najaf9159@gmail.com">najaf9159@gmail.com</a><a class="btn ghost" href="https://wa.me/923186064612" target="_blank" rel="noopener">WhatsApp +92 318 6064612</a></div>
+  <div class="row"><a class="btn white" href="mailto:cleanthecut@gmail.com">cleanthecut@gmail.com</a><a class="btn ghost" href="https://wa.me/923186064612" target="_blank" rel="noopener">WhatsApp +92 318 6064612</a></div>
   <footer><span>CleanTheCut, working worldwide</span><a href="https://www.upwork.com/freelancers/~01866dc22a7f97286e" target="_blank" rel="noopener">Upwork profile</a></footer>
 </div></section>
 </main>
@@ -116,8 +132,8 @@
 <button type="button" class="launch" id="launch" aria-expanded="false"><svg width="26" height="26" aria-hidden="true" style="--a:#fff;--b:#9db8ff"><use href="#mark"/></svg><span>Ask us anything</span></button>
 <dialog id="player"><button type="button" class="round" id="close" aria-label="Close video">&times;</button><div id="frame"></div></dialog>
 
-<script src="videos.js?v=4"></script>
-<script src="app.js?v=4"></script>
-<script type="module" src="scene.js?v=4"></script>
+<script src="videos.js?v=5"></script>
+<script src="app.js?v=5"></script>
+<script type="module" src="scene.js?v=5"></script>
 </body>
 </html>
