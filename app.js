@@ -133,7 +133,7 @@ const log = $('#log'), say = (t, me) => { const d = document.createElement('div'
 say('Hi, this is the CleanTheCut assistant. What would you like to know?'); say(qa[0][0], 1); say(qa[0][1]);
 $('#asks').innerHTML = qa.map((q, i) => `<button type="button" data-i="${i}">${q[0]}</button>`).join('');
 // The assistant's address. Leave it empty to use only the ready answers above.
-const CHAT_URL = '';
+const CHAT_URL = 'https://cleanthecut-assistant.motionme-9b01d1.workers.dev/';
 $('#aiNote').hidden = !CHAT_URL;
 const history = []; let busy = false;
 const canned = q => {
