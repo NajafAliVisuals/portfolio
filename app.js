@@ -157,6 +157,18 @@ const ask = async q => {
 $('#asks').onclick = e => { const b = e.target.closest('button'); if (b) ask(qa[b.dataset.i][0]); };
 $('#typeForm').onsubmit = e => { e.preventDefault(); if (busy) return; const i = $('#typed'); ask(i.value); i.value = ''; };
 
+/* ---- chat button: opens the same chat over any section ---- */
+const pop = $('#pop'), launch = $('#launch'), chat = $('#chat'), chatHome = $('#chatHome');
+const openChat = v => {
+  if (v === !pop.hidden) return;
+  pop.hidden = !v; launch.setAttribute('aria-expanded', v); launch.classList.toggle('open', v);
+  (v ? pop : chatHome).append(chat); log.scrollTop = 9e9;
+  if (v) { if (matchMedia('(hover:hover)').matches) $('#typed').focus({ preventScroll: true }); } else launch.focus({ preventScroll: true });
+};
+launch.onclick = () => openChat(pop.hidden); $('#chatClose').onclick = () => openChat(false);
+addEventListener('keydown', e => { if (e.key === 'Escape' && !pop.hidden) openChat(false); });
+new IntersectionObserver(e => { const v = e[0].isIntersecting; launch.classList.toggle('away', v && pop.hidden); }, { threshold: .35 }).observe(chatHome);
+
 /* ---- ticker, process line, closing mark, timeline dock: all follow the scroll ---- */
 const lineup = ['Podcasts', 'Shorts', 'Reels', 'Ads', 'UGC', 'Documentary', 'Real estate', 'Motion'];
 const one = lineup.map(s => `${s}<svg><use href="#mark"/></svg>`).join(''); $('#ticker').innerHTML = one + one;
@@ -193,5 +205,5 @@ if (calm.asks) { const label = () => { sw.textContent = calm.matches ? 'Turn on 
   sw.onclick = () => { calm.set(!calm.matches); label(); if (calm.matches) tick.style.transform = 'none'; prevY = scrollY; vel = 0; dirty = true; if (!calm.matches) $$('[data-count]').forEach(b => count(b, +b.dataset.count)); }; }
 
 /* ---- what rises in ---- */
-$$('.head').forEach(h => rise([h])); rise([ed]); rise(lis, .1); rise($$('.plan'), .12); rise($$('.quotes figure'), .12); rise([$('.ask>div'), $('.chat')], .15); rise([$('.start h2'), $('.start .row')], .12);
+$$('.head').forEach(h => rise([h])); rise([ed]); rise(lis, .1); rise($$('.plan'), .12); rise($$('.quotes figure'), .12); rise([$('.ask>div'), chatHome], .15); rise([$('.start h2'), $('.start .row')], .12);
 }
